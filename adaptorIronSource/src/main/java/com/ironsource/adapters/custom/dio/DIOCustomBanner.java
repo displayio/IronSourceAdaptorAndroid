@@ -12,14 +12,12 @@ import com.brandio.ads.ads.Ad;
 import com.brandio.ads.containers.BannerContainer;
 import com.brandio.ads.containers.InfeedContainer;
 import com.brandio.ads.containers.InterscrollerContainer;
-import com.brandio.ads.containers.MediumRectangleContainer;
 import com.brandio.ads.exceptions.DIOError;
 import com.brandio.ads.listeners.AdEventListener;
 import com.brandio.ads.listeners.AdRequestListener;
 import com.brandio.ads.placements.BannerPlacement;
 import com.brandio.ads.placements.InfeedPlacement;
 import com.brandio.ads.placements.InterscrollerPlacement;
-import com.brandio.ads.placements.MediumRectanglePlacement;
 import com.brandio.ads.placements.Placement;
 import com.brandio.ads.request.AdRequest;
 import com.brandio.ads.tools.Utils;
@@ -64,7 +62,7 @@ public class DIOCustomBanner extends BaseBanner<DIOCustomAdapter> {
         }
 
         boolean isRectangleSize = isBannerSize.getHeight() >= 250;
-        boolean isRectanglePlacement = placement instanceof InfeedPlacement || placement instanceof MediumRectanglePlacement;
+        boolean isRectanglePlacement = placement instanceof InfeedPlacement;
         if ((placement instanceof BannerPlacement && isRectangleSize) || (isRectanglePlacement && !isRectangleSize)) {
             listener.onAdLoadFailed(AdapterErrorType.ADAPTER_ERROR_TYPE_INTERNAL, 0,
                     "DIO SDK Placement " + placementID + " does not match banner size " + isBannerSize.getDescription());
@@ -91,11 +89,6 @@ public class DIOCustomBanner extends BaseBanner<DIOCustomAdapter> {
                     bannerContainer.bindTo(adView);
                     layoutParams = new FrameLayout.LayoutParams(
                             Utils.dpToPx(320), Utils.dpToPx(50));
-                } else if (placement instanceof MediumRectanglePlacement) {
-                    MediumRectangleContainer mediumRectangleContainer = ((MediumRectanglePlacement) placement)
-                            .getContainer(adRequestId);
-                    adView = MediumRectangleContainer.getAdView(activity);
-                    mediumRectangleContainer.bindTo(adView);
                 } else if (placement instanceof InfeedPlacement) {
                     adView = InfeedContainer.getAdView(activity);
                     InfeedContainer infeedContainer =

@@ -2,6 +2,16 @@
 
 Display.io custom adapter for Unity LevelPlay (ironSource), Android.
 
+## 5.8.3
+
+### Changed
+- Built against Display.io SDK 5.8.3 and LevelPlay 9.8.0.
+- Rewarded slots accept display creatives too. The reward is granted once, when the close button countdown ends (Display.io SDK 5.8.3 reports completion for display interstitials); closing earlier grants nothing. Video and audio still reward after the ad has been watched to the end.
+- Interstitial completion never closes the ad: LevelPlay gets `closed` only when the user closes it.
+
+### Removed
+- Medium Rectangle placements are no longer supported. A 300x250 LevelPlay slot uses a Display.io infeed placement.
+
 ## 5.8.1
 
 ### Added

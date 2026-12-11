@@ -68,6 +68,7 @@
         android:layout_height="wrap_content"
         android:checked="true"
         android:text="@string/use_feed"
+        android:textColor="@color/teal_700"
         app:layout_constraintBottom_toTopOf="@id/version_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

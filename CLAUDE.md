@@ -19,16 +19,18 @@ the names registered for the custom network, so the package and class names must
 the consumer ProGuard rule (`consumer-rules.pro`) keeps the whole package.
 
 - `DIOCustomAdapter` (`BaseAdapter`) — init: reads `dio_app_id`, calls `Controller.init`.
-  `getAdapterVersion()` returns the adapter's own `ADAPTER_VERSION` (e.g. `5.8.1`, kept equal to
+  `getAdapterVersion()` returns the adapter's own `ADAPTER_VERSION` (e.g. `5.8.3`, kept equal to
   the module `version` in `build.gradle.kts`); `getNetworkSDKVersion()` returns the DIO SDK version.
   Also holds the shared helpers `loadErrorType` (no fill → `NO_FILL`, anything else → `INTERNAL`)
   and `errorMessage`.
 - `DIOCustomInterstitial` (`BaseInterstitial`) — interstitial placement → `ad.showAd(activity)`.
   `onAdEnded` only on completion (once), `onAdClosed` only on `onClosed`.
 - `DIOCustomRewardedVideo` (`BaseRewardedVideo`) — same flow on an interstitial (or deprecated
-  rewarded-video) placement. Accepts only `MediaAd` (video/audio) creatives — anything else is
-  closed and reported as no fill. `onAdRewarded` fires once, from `onAdCompleted`, before close.
-- `DIOCustomBanner` (`BaseBanner`) — banner / medium rectangle / infeed / interscroller placements.
+  rewarded-video) placement. Accepts every interstitial creative: video, audio and display.
+  `onAdRewarded` fires once, from `onAdCompleted`, before close. For display that is the end of the
+  close button countdown (DIO SDK 5.8.3+); closing earlier grants nothing.
+- `DIOCustomBanner` (`BaseBanner`) — banner / infeed / interscroller placements (Medium Rectangle
+  is unsupported since 5.8.3; a 300x250 slot uses an infeed placement).
   Rejects a placement that does not match the requested `ISBannerSize` (banner placement in a
   300x250 slot and vice versa). `destroyAd` cancels a load in flight and never reports
   "screen dismissed". Layout params carry `Gravity.CENTER`.
@@ -56,8 +58,8 @@ A global **Use Feed** checkbox (main layout, above the version labels, on by def
 
 ## Dependencies & build
 
-- DIO SDK `com.brandio.ads:sdk:5.8.1` (repo `https://maven.display.io/`).
-- LevelPlay `com.unity3d.ads-mediation:mediation-sdk:9.6.1` from **Maven Central**. The old
+- DIO SDK `com.brandio.ads:sdk:5.8.3` (repo `https://maven.display.io/`).
+- LevelPlay `com.unity3d.ads-mediation:mediation-sdk:9.8.0` from **Maven Central**. The old
   `com.ironsource.sdk:mediationsdk` / `android-sdk.is.com` distribution ended in June 2025 — do not
   bring it back. The adapter uses the LevelPlay 9.x custom-adapter API (`loadAd(AdData, Context, …)`,
   `showAd(AdData, Activity, …)`), so LevelPlay 9.0 is the minimum.
@@ -81,10 +83,31 @@ Validate changes with compile tasks; only build the release AAR when actually re
   the adapter version when the adapter is allocated.
 - The iOS counterpart lives in `~/Desktop/iOSWork/IronSource_iOS` — keep event mapping in parity.
 - Adapter versions are three-part and **always equal the DIO SDK version** they ship with
-  (e.g. `5.8.1`): bump the module `version` and `DIOCustomAdapter.ADAPTER_VERSION` on every DIO SDK
+  (e.g. `5.8.3`): bump the module `version` and `DIOCustomAdapter.ADAPTER_VERSION` on every DIO SDK
   update.
-- On **every** update (SDK bump, fix, feature) update all three files in the same change:
-  [`CHANGELOG.md`](./CHANGELOG.md) (new section for the version), [`HANDOFF.md`](./HANDOFF.md)
-  (current state, open problems, next steps) and this `CLAUDE.md` (versions, rules, structure).
+- On **every** update (SDK bump, fix, feature) update both files in the same change:
+  [`CHANGELOG.md`](./CHANGELOG.md) (new section for the version) and this `CLAUDE.md` (versions,
+  rules, structure). There is no handoff file: `HANDOFF.md` is gitignored, do not create it.
 - Commits: Conventional Commits; **do not add a Co-Authored-By trailer and do not mention Claude
   in commit messages.**
+
+## Test ad units (LevelPlay app "DIO App Android v2", key `2899bebd5`, `dio_app_id` = `7729`)
+
+| Ad unit | Ad unit ID | DIO placement |
+|---|---|---|
+| Interstitial | `24j8ex6kkizmok0c` | 5197 (interstitial video) |
+| Rewarded | `juhbq4gbwkgiy69h` | 5197 (interstitial video) |
+| Banner (320x50) | `png3j7cbl3vopz1x` | 15770 (banner video) |
+| Infeed (300x250) | `82fh448z71tmdi71` | 5134 (infeed video) |
+| IS — interscroller | `fkh04nw0iei42yl3` | 7022 (interscroller video) |
+
+## Open items
+
+- Publisher docs (`~/Desktop/Docs/wp-documentation`, `docs/android-adapters.html#ironsource`) are
+  outdated: four screenshots from 2024-03-26 show the old ironSource UI (add custom network, network
+  key `15bfd7489`, instance settings, waterfall). New screenshots use placeholders (`YOUR_APP_ID`,
+  `YOUR_PLACEMENT_ID`, `YOUR_APP_KEY`, `YOUR_AD_UNIT_ID`); the network key stays. Text: current
+  dependency version, LevelPlay naming, supported formats, rewarded on an interstitial placement,
+  consent from the publisher's CMP. Docs are not deployed by us.
+- The LevelPlay account also holds an extra custom network "display.io inc" (`15c135dd5`); whether
+  to remove it is undecided.

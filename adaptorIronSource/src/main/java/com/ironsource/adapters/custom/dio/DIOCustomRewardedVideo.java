@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 
 import com.brandio.ads.Controller;
 import com.brandio.ads.ads.Ad;
-import com.brandio.ads.ads.supers.MediaAd;
 import com.brandio.ads.exceptions.DIOError;
 import com.brandio.ads.listeners.AdEventListener;
 import com.brandio.ads.listeners.AdRequestListener;
@@ -63,12 +62,6 @@ public class DIOCustomRewardedVideo extends BaseRewardedVideo<DIOCustomAdapter> 
         adRequest.setAdRequestListener(new AdRequestListener() {
             @Override
             public void onAdReceived(Ad ad) {
-                if (!(ad instanceof MediaAd)) {
-                    Utils.runOnMainThread(ad::close);
-                    listener.onAdLoadFailed(AdapterErrorType.ADAPTER_ERROR_TYPE_NO_FILL, 0,
-                            "DIO SDK Received a non-rewardable creative");
-                    return;
-                }
                 rewardedAd = ad;
                 rewardGranted = false;
                 listener.onAdLoadSuccess();

@@ -4,7 +4,7 @@ plugins {
     id("com.android.library")
 }
 
-version = "5.8.1"
+version = "5.8.3"
 
 android {
     namespace = "com.ironsource.adapters.custom.dio"
@@ -32,8 +32,8 @@ android {
 }
 
 dependencies {
-    implementation ("com.brandio.ads:sdk:5.8.1")
-    compileOnly ("com.unity3d.ads-mediation:mediation-sdk:9.6.1")
+    implementation ("com.brandio.ads:sdk:5.8.3")
+    compileOnly ("com.unity3d.ads-mediation:mediation-sdk:9.8.0")
     compileOnly ("androidx.annotation:annotation:1.9.1")
 }
 
