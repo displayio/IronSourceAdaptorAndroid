@@ -17,7 +17,7 @@ import com.ironsource.mediationsdk.adunit.adapter.utility.AdapterErrors;
 
 public class DIOCustomAdapter extends BaseAdapter {
     public static final String DIO_AD_REQUEST = "dioAdRequest";
-    static final String ADAPTER_VERSION = "5.8.3";
+    static final String ADAPTER_VERSION = "5.8.4";
 
     static AdapterErrorType loadErrorType(DIOError error) {
         if (error == null) {

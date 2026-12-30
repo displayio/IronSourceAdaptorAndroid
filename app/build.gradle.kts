@@ -42,7 +42,7 @@ dependencies {
     implementation("androidx.navigation:navigation-fragment:2.6.0")
     implementation("androidx.navigation:navigation-ui:2.6.0")
 
-    implementation("com.brandio.ads:sdk:5.8.3")
+    implementation("com.brandio.ads:sdk:5.8.4")
     implementation("com.unity3d.ads-mediation:mediation-sdk:9.8.0")
 
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))

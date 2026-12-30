@@ -65,7 +65,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void initIronSourceSDK() {
         LevelPlayInitRequest initRequest = new LevelPlayInitRequest.Builder(APP_KEY)
-//                .withUserId("Some_User_ID")
                 .build();
         LevelPlayInitListener initListener = new LevelPlayInitListener() {
             @Override

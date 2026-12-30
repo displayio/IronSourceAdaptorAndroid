@@ -19,7 +19,7 @@ the names registered for the custom network, so the package and class names must
 the consumer ProGuard rule (`consumer-rules.pro`) keeps the whole package.
 
 - `DIOCustomAdapter` (`BaseAdapter`) — init: reads `dio_app_id`, calls `Controller.init`.
-  `getAdapterVersion()` returns the adapter's own `ADAPTER_VERSION` (e.g. `5.8.3`, kept equal to
+  `getAdapterVersion()` returns the adapter's own `ADAPTER_VERSION` (e.g. `5.8.4`, kept equal to
   the module `version` in `build.gradle.kts`); `getNetworkSDKVersion()` returns the DIO SDK version.
   Also holds the shared helpers `loadErrorType` (no fill → `NO_FILL`, anything else → `INTERNAL`)
   and `errorMessage`.
@@ -58,7 +58,7 @@ A global **Use Feed** checkbox (main layout, above the version labels, on by def
 
 ## Dependencies & build
 
-- DIO SDK `com.brandio.ads:sdk:5.8.3` (repo `https://maven.display.io/`).
+- DIO SDK `com.brandio.ads:sdk:5.8.4` (repo `https://maven.display.io/`).
 - LevelPlay `com.unity3d.ads-mediation:mediation-sdk:9.8.0` from **Maven Central**. The old
   `com.ironsource.sdk:mediationsdk` / `android-sdk.is.com` distribution ended in June 2025 — do not
   bring it back. The adapter uses the LevelPlay 9.x custom-adapter API (`loadAd(AdData, Context, …)`,
@@ -83,7 +83,7 @@ Validate changes with compile tasks; only build the release AAR when actually re
   the adapter version when the adapter is allocated.
 - The iOS counterpart lives in `~/Desktop/iOSWork/IronSource_iOS` — keep event mapping in parity.
 - Adapter versions are three-part and **always equal the DIO SDK version** they ship with
-  (e.g. `5.8.3`): bump the module `version` and `DIOCustomAdapter.ADAPTER_VERSION` on every DIO SDK
+  (e.g. `5.8.4`): bump the module `version` and `DIOCustomAdapter.ADAPTER_VERSION` on every DIO SDK
   update.
 - On **every** update (SDK bump, fix, feature) update both files in the same change:
   [`CHANGELOG.md`](./CHANGELOG.md) (new section for the version) and this `CLAUDE.md` (versions,

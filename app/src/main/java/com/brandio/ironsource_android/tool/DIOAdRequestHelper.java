@@ -10,7 +10,7 @@ import com.unity3d.mediation.segment.LevelPlaySegment;
 import org.json.JSONObject;
 
 public class DIOAdRequestHelper {
-    // here is the example how to add customized ad request to Display.io network
+    // Example: pass your own request data to Display.io. Call it before loading an ad
     public static void addCustomAdRequestData() {
         JSONObject adRequest = new AdRequestBuilder(new AdRequest())
                 .setBidFloor(55.8)
