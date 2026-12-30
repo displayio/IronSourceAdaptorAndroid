@@ -47,3 +47,5 @@ google-services.json
 # Android Profiling
 *.hprof
 HANDOFF.md
+CLAUDE.md
+Custom Network Approval.pdf
